@@ -1,0 +1,15 @@
+{
+  "name": "zozo-backend",
+  "version": "1.0.0",
+  "description": "Simple Express backend to serve products and search API for the ZOZO demo site",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

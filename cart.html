@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - ZOZO</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-container {
+            padding: 2rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 90%;
+        }
+        
+        .cart-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .cart-header h1 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .cart-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        
+        .cart-items {
+            background: #fff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .item-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .item-details h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        
+        .item-price {
+            font-weight: 600;
+            color: #B12704;
+            margin: 0.5rem 0;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background: #f0f2f2;
+            border: 1px solid #d5d9d9;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #d5d9d9;
+            border-radius: 4px;
+            margin: 0 5px;
+        }
+        
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #0066c0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-align: left;
+            padding: 0;
+            margin-top: 0.5rem;
+        }
+        
+        .remove-btn:hover {
+            text-decoration: underline;
+            color: #c45500;
+        }
+        
+        .cart-summary {
+            background: #fff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: fit-content;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .summary-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-total {
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-top: 1px solid #ddd;
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 10px;
+            background: #FFD814;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background-color 0.2s;
+        }
+        
+        .checkout-btn:hover {
+            background: #F7CA00;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .empty-cart h2 {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 10px 20px;
+            background: #FFD814;
+            color: #111;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        
+        .continue-shopping:hover {
+            background: #F7CA00;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                grid-template-columns: 80px 1fr auto;
+                gap: 1rem;
+            }
+            
+            .item-img {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <input type="checkbox" name="" id="checkbox">
+            <div class="hamburger-lines">
+                <span class="line line1"></span>
+                <span class="line line2"></span>
+                <span class="line line3"></span>
+            </div>
+            <ul class="menu-items">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#sellers">Shop</a></li>
+                <li><a href="index.html#news">Blog</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="logo">
+                <h1 class="logo-text">ZOZO</h1>
+            </div>
+            <div class="nav-right">
+                <form id="search-form" class="search-container" action="/search.html" method="get">
+                    <input id="search-input" name="q" type="search" placeholder="Search products..." aria-label="Search products">
+                    <button id="search-btn" type="submit">Search</button>
+                </form>
+                <a href="cart.html" class="cart-icon" id="cart-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1>Your Shopping Cart</h1>
+        </div>
+        
+        <div id="cart-content" class="cart-content">
+            <!-- Cart items will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        // Cart functionality
+        function getCart() {
+            return JSON.parse(localStorage.getItem('cart') || '[]');
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) {
+                cartCount.textContent = count;
+                cartCount.style.display = count > 0 ? 'flex' : 'none';
+            }
+            return count;
+        }
+
+        function updateQuantity(itemId, newQuantity) {
+            const cart = getCart();
+            const item = cart.find(item => item.id == itemId); // Use loose equality for number/string comparison
+            
+            if (item) {
+                newQuantity = parseInt(newQuantity);
+                if (isNaN(newQuantity) || newQuantity < 1) {
+                    // If quantity is not a valid number or less than 1, set to 1
+                    newQuantity = 1;
+                }
+                
+                item.quantity = newQuantity;
+                saveCart(cart);
+                renderCart();
+            }
+        }
+
+        function removeItem(itemId) {
+            if (confirm('Are you sure you want to remove this item from your cart?')) {
+                const cart = getCart();
+                const newCart = cart.filter(item => item.id != itemId); // Use loose equality
+                saveCart(newCart);
+                renderCart();
+            }
+        }
+
+        function calculateCartTotal() {
+            const cart = getCart();
+            return cart.reduce((total, item) => {
+                return total + (item.price * (item.quantity || 1));
+            }, 0);
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const cartContent = document.getElementById('cart-content');
+            
+            if (!cart || cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <h2>Your cart is empty</h2>
+                        <p>Looks like you haven't added anything to your cart yet.</p>
+                        <a href="index.html" class="continue-shopping">Continue Shopping</a>
+                    </div>
+                `;
+                updateCartCount();
+                return;
+            }
+            
+            const itemsHtml = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image || 'https://via.placeholder.com/100'}" alt="${item.name}" class="item-img">
+                    <div class="item-details">
+                        <h3>${item.name}</h3>
+                        <div class="item-price">₹${item.price.toFixed(2)}</div>
+                        <div class="quantity-controls">
+                            <button type="button" class="quantity-btn minus" onclick="updateQuantity(${item.id}, ${(item.quantity || 1) - 1})">-</button>
+                            <input type="number" class="quantity-input" value="${item.quantity || 1}" min="1" 
+                                onchange="updateQuantity(${item.id}, this.value)"
+                                onkeyup="if(event.key === 'Enter') { this.blur(); }">
+                            <button type="button" class="quantity-btn plus" onclick="updateQuantity(${item.id}, ${(item.quantity || 1) + 1})">+</button>
+                        </div>
+                        <button type="button" class="remove-btn" onclick="removeItem(${item.id})">Remove</button>
+                    </div>
+                    <div class="item-subtotal">
+                        <strong>₹${(item.price * (item.quantity || 1)).toFixed(2)}</strong>
+                    </div>
+                </div>
+            `).join('');
+            
+            const subtotal = calculateCartTotal();
+            const shipping = subtotal > 0 ? 40 : 0; // Example shipping cost
+            const total = subtotal + shipping;
+            
+            cartContent.innerHTML = `
+                <div class="cart-items">
+                    ${itemsHtml}
+                </div>
+                <div class="cart-summary">
+                    <h3 class="summary-title">Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>₹${subtotal.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>${shipping > 0 ? `₹${shipping.toFixed(2)}` : 'Free'}</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span>₹${total.toFixed(2)}</span>
+                    </div>
+                    <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+                </div>
+            `;
+            
+            // Add event listener to checkout button
+            document.getElementById('checkout-btn')?.addEventListener('click', () => {
+                const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                if (!isLoggedIn) {
+                    alert('Please sign in to proceed with your purchase.');
+                    window.location.href = 'auth.html?redirect=checkout.html';
+                } else {
+                    window.location.href = 'checkout.html';
+                }
+            });
+            
+            updateCartCount();
+        }
+
+        // Handle checkout button click
+        function handleCheckout() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const cart = getCart();
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add some items before checking out.');
+                return;
+            }
+            
+            if (!isLoggedIn || !user || !user.email) {
+                // Save the current URL to return to after login
+                const currentUrl = encodeURIComponent(window.location.href);
+                window.location.href = `/auth.html?redirect=${encodeURIComponent('/checkout.html')}&from=${currentUrl}`;
+                return;
+            }
+            
+            // Proceed to checkout if logged in
+            window.location.href = '/checkout.html';
+        }
+        
+        // Initialize cart when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+            
+            // Check if user is logged in
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const authButtons = document.querySelector('.sing_in_up');
+            const userInfo = document.querySelector('.user-info');
+            const userName = document.querySelector('#user-name');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            if (isLoggedIn) {
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                if (user.name) {
+                    userName.textContent = user.name;
+                }
+                if (authButtons) authButtons.style.display = 'none';
+                if (userInfo) userInfo.style.display = 'flex';
+            } else {
+                if (authButtons) authButtons.style.display = 'flex';
+                if (userInfo) userInfo.style.display = 'none';
+            }
+            
+            // Add event listener to checkout button
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', handleCheckout);
+            }
+        });
+    </script>
+</body>
+</html>

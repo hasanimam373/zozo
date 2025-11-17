@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "ZOZO England Shoes",
+    "price": 3100,
+    "category": "shoes",
+    "description": "Classic England shoes — comfortable and stylish.",
+    "image": "https://i.postimg.cc/8CmBZH5N/shoes.webp"
+  },
+  {
+    "id": 2,
+    "name": "ZOZO England Jacket",
+    "price": 1450,
+    "category": "jackets",
+    "description": "Warm and durable England jacket for colder days.",
+    "image": "https://i.postimg.cc/76X9ZV8m/Screenshot_from_2022-06-03_18-45-12.png"
+  },
+  {
+    "id": 3,
+    "name": "ZOZO England Shirt",
+    "price": 2280,
+    "category": "shirts",
+    "description": "Premium cotton shirt with modern fit.",
+    "image": "https://i.postimg.cc/j2FhzSjf/bs2.png"
+  },
+  {
+    "id": 4,
+    "name": "ZOZO England T-Shirt",
+    "price": 850,
+    "category": "tshirts",
+    "description": "Casual t-shirt for everyday wear.",
+    "image": "https://i.postimg.cc/fbnB2yfj/na1.png"
+  },
+  {
+    "id": 5,
+    "name": "ZOZO England Bag",
+    "price": 780,
+    "category": "accessories",
+    "description": "Spacious bag for daily essentials.",
+    "image": "https://i.postimg.cc/zD02zJq8/na2.png"
+  },
+  {
+    "id": 6,
+    "name": "ZOZO England Sunglass",
+    "price": 520,
+    "category": "accessories",
+    "description": "Stylish sunglasses with UV protection.",
+    "image": "https://i.postimg.cc/Dfj5VBcz/sunglasses1.jpg"
+  },
+  {
+    "id": 7,
+    "name": "ZOZO England Shoes (Hot)",
+    "price": 3650,
+    "category": "shoes",
+    "description": "Best-selling hot shoes.",
+    "image": "https://i.postimg.cc/QtjSDzPF/bs3.png"
+  },
+  {
+    "id": 8,
+    "name": "ZOZO England Sunglass Classic",
+    "price": 520,
+    "category": "accessories",
+    "description": "Classic sunglass style.",
+    "image": "https://i.postimg.cc/Dfj5VBcz/sunglasses1.jpg"
+  }
+]

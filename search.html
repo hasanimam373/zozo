@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Search Results - ZOZO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .search-page { padding: 24px; }
+    .search-terms { margin-bottom: 12px; }
+    .search-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 16px; }
+    .product-card { border: 1px solid #e0e0e0; padding: 12px; border-radius: 6px; background:#fff; transition: transform 0.2s, box-shadow 0.2s; }
+    .product-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .product-card img { width:100%; height:180px; object-fit:cover; border-radius:4px }
+    .prod-info h4 { margin:8px 0 4px; font-size:16px; min-height: 40px; }
+    .prod-price { color:#b12704; font-weight:600; font-size: 1.1em; margin: 8px 0; }
+    .back-link { display:inline-block; margin-bottom:16px; color: #0066c0; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .product-actions { margin-top: 12px; display: flex; gap: 8px; }
+    .btn { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; transition: background-color 0.2s; }
+    .btn-primary { background-color: #FFD814; color: #111; }
+    .btn-primary:hover { background-color: #F7CA00; }
+    .btn-secondary { background-color: #FFA41C; color: #111; }
+    .btn-secondary:hover { background-color: #FA8900; }
+    .cart-count { background-color: #f08804; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; position: absolute; top: -5px; right: -8px; }
+  </style>
+</head>
+<body>
+  <div class="search-page container">
+    <a class="back-link" href="/index.html">← Back to shop</a>
+    <div class="search-terms">
+      <h2 id="search-title">Search results</h2>
+    </div>
+    <div id="results" class="search-grid"></div>
+  </div>
+
+  <script>
+    // Cart functionality
+    function getCart() {
+      return JSON.parse(localStorage.getItem('cart') || '[]');
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      const cart = getCart();
+      const count = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+      const cartCount = document.getElementById('cart-count');
+      if (cartCount) {
+        cartCount.textContent = count;
+        cartCount.style.display = count > 0 ? 'flex' : 'none';
+      }
+    }
+
+    function addToCart(id, name, price, image) {
+      const cart = getCart();
+      const existingItem = cart.find(item => item.id === id);
+      
+      if (existingItem) {
+        existingItem.quantity = (existingItem.quantity || 1) + 1;
+      } else {
+        cart.push({ id, name, price, image, quantity: 1 });
+      }
+      
+      saveCart(cart);
+      alert(`${name} added to cart!`);
+    }
+
+    function buyNow(id, name, price, image) {
+      // Check if user is logged in
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      
+      if (!isLoggedIn || !user || !user.email) {
+        // Save the current product to be added after login
+        const productToAdd = { id, name, price, image, quantity: 1 };
+        localStorage.setItem('pendingPurchase', JSON.stringify(productToAdd));
+        
+        // Redirect to login with return URL
+        const currentUrl = encodeURIComponent(window.location.href);
+        window.location.href = `/auth.html?redirect=${encodeURIComponent('/checkout.html')}&from=${currentUrl}`;
+        return;
+      }
+      
+      // If already logged in, add to cart and proceed to checkout
+      addToCart(id, name, price, image);
+      window.location.href = '/checkout.html';
+    }
+
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name) || '';
+    }
+
+    function renderResults(items) {
+      const container = document.getElementById('results');
+      const title = document.getElementById('search-title');
+      container.innerHTML = '';
+      const q = getQueryParam('q');
+      title.textContent = q ? `Search results for "${q}"` : 'All products';
+      if (!items || items.length === 0) {
+        container.innerHTML = '<p>No products found.</p>';
+        return;
+      }
+      items.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${p.image || ''}" alt="${p.name || ''}">
+          <div class="prod-info">
+            <h4>${p.name || ''}</h4>
+            <p class="prod-price">${p.price ? '₹' + p.price : ''}</p>
+            <p class="prod-desc">${p.description || ''}</p>
+            <div class="product-actions">
+              <button class="btn btn-primary" onclick="addToCart('${p.id || p.name}', '${p.name.replace(/'/g, '\'')}', ${p.price || 0}, '${p.image || ''}')">Add to Cart</button>
+              <button class="btn btn-secondary" onclick="buyNow('${p.id || p.name}', '${p.name.replace(/'/g, '\'')}', ${p.price || 0}, '${p.image || ''}')">Buy Now</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function fetchResults() {
+      const q = getQueryParam('q');
+      try {
+        const res = await fetch('/api/search?q=' + encodeURIComponent(q || ''));
+        if (!res.ok) throw new Error('Fetch failed');
+        const data = await res.json();
+        renderResults(data);
+      } catch (err) {
+        document.getElementById('results').innerHTML = '<p>Error fetching results.</p>';
+        console.error(err);
+      }
+    }
+
+    // Initialize cart count when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+      fetchResults();
+    });
+  </script>
+</body>
+</html>

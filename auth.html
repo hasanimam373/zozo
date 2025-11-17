@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOZO - Sign In / Sign Up</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="container">
+        <div class="forms-container">
+            <div class="signin-signup">
+                <form action="#" class="sign-in-form" id="signInForm">
+                    <h2 class="title">Sign In</h2>
+                    <div class="input-field">
+                        <i class='bx bxs-user'></i>
+                        <input type="text" placeholder="Email or Username" required>
+                    </div>
+                    <div class="input-field">
+                        <i class='bx bxs-lock-alt'></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                    <input type="submit" value="Sign In" class="btn solid">
+                    <p class="social-text">Or Sign in with social platforms</p>
+                    <div class="social-media">
+                        <a href="#" class="social-icon">
+                            <i class='bx bxl-google'></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class='bx bxl-facebook'></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class='bx bxl-twitter'></i>
+                        </a>
+                    </div>
+                </form>
+                <form action="#" class="sign-up-form" id="signUpForm">
+                    <h2 class="title">Sign Up</h2>
+                    <div class="input-field">
+                        <i class='bx bxs-user'></i>
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-field">
+                        <i class='bx bxs-envelope'></i>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-field">
+                        <i class='bx bxs-lock-alt'></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <div class="input-field">
+                        <i class='bx bxs-lock-alt'></i>
+                        <input type="password" placeholder="Confirm Password" required>
+                    </div>
+                    <input type="submit" value="Sign Up" class="btn solid">
+                    <p class="social-text">Or Sign up with social platforms</p>
+                    <div class="social-media">
+                        <a href="#" class="social-icon">
+                            <i class='bx bxl-google'></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class='bx bxl-facebook'></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class='bx bxl-twitter'></i>
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="panels-container">
+            <div class="panel left-panel">
+                <div class="content">
+                    <div class="logo-container">
+                        <img src="zozologo.jpg" alt="ZOZO Logo" class="auth-logo">
+                    </div>
+                    <p style="margin: 15px 0;">Join our fashion community</p>
+                    <button class="btn transparent" id="sign-up-btn">Sign Up</button>
+                </div>
+                <!-- <img src="D:\intenet website - Copy\zozologo.jpg" class="image" alt="Sign In"> -->
+            </div>
+
+            <!-- Sign Up Panel -->
+            <div class="panel right-panel">
+                <div class="content">
+                    <div class="logo-container">
+                        <img src="zozologo.jpg" alt="ZOZO Logo" class="auth-logo">
+                    </div>
+                    <p style="margin: 15px 0;">Welcome back to ZOZO</p>
+                    <button class="btn transparent" id="sign-in-btn">Sign In</button>
+                </div>
+                <!-- <img src="D:\intenet website - Copy\zozologo.jpg" class="image" alt="Sign Up"> -->
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
