@@ -1,79 +1,152 @@
-Owner avatar
-zozo
-Public
-hasanimam373/zozo
-Go to file
-t
-Name		
-hasanimam373
-hasanimam373
-Add files via upload
-c496dcd
- · 
-4 months ago
-README.md
-Add files via upload
-4 months ago
-auth.css
-Add files via upload
-4 months ago
-auth.html
-Add files via upload
-4 months ago
-auth.js
-Add files via upload
-4 months ago
-cart.html
-Add files via upload
-4 months ago
-checkout.html
-Add files via upload
-4 months ago
-index.html
-Add files via upload
-4 months ago
-order-confirmation.html
-Add files via upload
-4 months ago
-package-lock.json
-Add files via upload
-4 months ago
-package.json
-Add files via upload
-4 months ago
-products.json
-Add files via upload
-4 months ago
-script.js
-Add files via upload
-4 months ago
-search.html
-Add files via upload
-4 months ago
-server.js
-Add files via upload
-4 months ago
-style.css
-Add files via upload
-4 months ago
-zozologo.jpg
-Add files via upload
-4 months ago
-Repository files navigation
-README
-ZOZO Demo - Backend + Frontend
-This project adds a small Node.js backend to the existing static frontend to provide a product search API.
+# 🛒 ZOZO Demo – Full Stack Product Search
 
-Setup (Windows PowerShell):
+![Node.js](https://img.shields.io/badge/Node.js-Backend-green)
+![AWS](https://img.shields.io/badge/AWS-Deployment-orange)
+![Nginx](https://img.shields.io/badge/Nginx-Web%20Server-blue)
 
-cd "d:\intenet website - Copy"
+---
+
+## 📌 Overview
+
+This project is a full-stack product search web application built using HTML, CSS, JavaScript, and Node.js. It provides a REST-based API for searching products and demonstrates deployment using AWS services with Nginx.
+
+---
+
+## ⚙️ Features
+
+* 🔍 Product search with keyword filtering
+* 📦 REST API for product data
+* 🌐 Static frontend with dynamic backend integration
+* ☁️ Deployment using AWS EC2 and S3
+* ⚡ Nginx for serving static files and reverse proxy
+
+---
+
+## 🔧 Tech Stack
+
+* Frontend: HTML, CSS, JavaScript
+* Backend: Node.js, Express
+* Cloud: AWS EC2, S3
+* Web Server: Nginx
+
+---
+
+## 🚀 API Endpoints
+
+* `GET /api/products` → Returns all products
+* `GET /api/search?q=term` → Returns filtered products based on search query
+
+---
+
+## 📂 Project Structure
+
+```
+project/
+ ├── public/ (HTML, CSS, JS files)
+ ├── server.js
+ ├── products.json
+ ├── package.json
+ └── README.md
+```
+
+---
+
+## 🖥️ Local Setup
+
+```bash
+# Clone repository
+git clone <your-repo-url>
+
+# Navigate to project
+cd project
+
+# Install dependencies
 npm install
+
+# Start server
 npm start
-Open your browser at http://localhost:3000/index.html and use the search input in the navbar. The server exposes:
+```
 
-GET /api/products — returns all products
-GET /api/search?q=term — returns products matching term in name, description, or category
-Notes:
+Open in browser:
+👉 [http://localhost:3000](http://localhost:3000)
 
-The server serves the static frontend files from the project directory.
-To change product data, edit products.json.
+---
+
+## ☁️ Deployment (AWS + Nginx)
+
+### 1. Launch EC2 Instance
+
+* Create EC2 instance (Ubuntu recommended)
+* Allow ports: 22 (SSH), 80 (HTTP)
+
+### 2. Install Dependencies
+
+```bash
+sudo apt update
+sudo apt install nodejs npm nginx -y
+```
+
+### 3. Upload Project
+
+```bash
+git clone <your-repo-url>
+cd project
+npm install
+```
+
+### 4. Run Backend
+
+```bash
+node server.js
+```
+
+### 5. Configure Nginx
+
+Edit config:
+
+```bash
+sudo nano /etc/nginx/sites-available/default
+```
+
+Add:
+
+```nginx
+server {
+    listen 80;
+
+    location / {
+        root /home/ubuntu/project;
+        index index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://localhost:3000;
+    }
+}
+```
+
+Restart Nginx:
+
+```bash
+sudo systemctl restart nginx
+```
+
+---
+
+### 6. (Optional) Deploy Frontend on S3
+
+* Upload static files to S3 bucket
+* Enable static website hosting
+* Use bucket URL for frontend
+
+---
+
+## 📊 Outcome
+
+This project demonstrates full-stack development along with real-world deployment using AWS and Nginx, showcasing both backend API development and scalable hosting practices.
+
+---
+
+## 📄 License
+
+This project is for educational purposes.
